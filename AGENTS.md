@@ -17,4 +17,3 @@ Bol Guru is a Hinglish, school-themed toy language for beginners, with a web pla
 - Build one stage from SPEC.md at a time, then stop and report.
 - Write tests with each language feature. `npm test` and `npm run build` must pass before a stage is done.
 - Never use `eval`, `new Function` or `dangerouslySetInnerHTML`.
-- The owner knows HTML, CSS, JavaScript and Python, and is new to TypeScript and React. Keep code simple, avoid advanced types, comment the non-obvious parts, and explain each stage in plain English.
