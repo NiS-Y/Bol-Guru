@@ -118,19 +118,6 @@ These checks cover keyboard navigation, responsive layouts, themes, program exec
 
 The [CI workflow](.github/workflows/ci.yml) installs dependencies, runs the tests and builds the site on every push and pull request.
 
-## Deploy to Netlify
-
-Import your Git repository into Netlify and select the folder containing `package.json` as the base directory. [`netlify.toml`](netlify.toml) supplies the build settings.
-
-| Setting | Value |
-| --- | --- |
-| Build command | `npm run build` |
-| Publish directory | `dist` |
-
-The build uses Netlify’s `URL` for social previews. To use a custom origin, set `VITE_SITE_URL` to your public HTTPS origin before building. For a manual deployment, upload the contents of `dist/`.
-
-After deployment, run the sample program and check that `/social.png` and `/favicon.svg` load.
-
 ## Contributing
 
 Found a bug, have a syntax idea or want to make your first pull request? Start with the [contributing guide](CONTRIBUTING.md).
