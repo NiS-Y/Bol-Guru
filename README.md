@@ -1,10 +1,26 @@
+<p align="center">
+  <a href="https://bol-guru.netlify.app/">
+    <img src="public/social.png" width="800" alt="Bol Guru — A Hinglish programming language for beginners">
+  </a>
+</p>
+
+<p align="center">
+  <strong><a href="https://bol-guru.netlify.app/#playground">Open playground</a></strong> &nbsp;·&nbsp;
+  <a href="https://bol-guru.netlify.app/#syntax">Syntax guide</a> &nbsp;·&nbsp;
+  <a href="https://bol-guru.netlify.app/#examples">Examples</a> &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md">Contribute</a> &nbsp;·&nbsp;
+  <a href="LICENSE">MIT License</a>
+</p>
+
 # Bol Guru
 
-[Open the live playground](https://bol-guru.netlify.app/)
+Bol Guru is a programming language for beginners who speak Hindi and English. Write `maan lo` to name a value, `agar` to make a decision and `likho` to print the result. Run your program in the browser and watch each variable change as you step through the code.
 
-Bol Guru is a small Hinglish programming language and browser playground for beginners. Write a program, run it, or step through it to see how the variables and output change. Programs run locally in a Web Worker. The site needs no backend or account.
+**No installation or account required.** Your program runs locally in a Web Worker.
 
-## First program
+## Try your first program
+
+Open the [playground](https://bol-guru.netlify.app/#playground), paste the program below and select **Run**. Enter `Riya` when prompted.
 
 ```text
 class shuru
@@ -13,34 +29,65 @@ class shuru
 chhutti
 ```
 
-Enter `Riya` when prompted. The output is `Namaste, Riya!`.
+**Output**
+
+```text
+Namaste, Riya!
+```
+
+> [!TIP]
+> Choose **Next step** and enter a different name. When the highlight reaches `likho`, look at the value of `naam` in **Variables**. Can you predict what the next step will print?
+
+## Explore the playground
+
+| To learn how to… | Try this |
+| --- | --- |
+| Follow a program line by line | Use **Next step** or **Auto play** under **Dekho kaise chalta hai**. Pause to inspect the variables in scope. |
+| Understand a mistake | Follow the highlighted line to the [error explanation](https://bol-guru.netlify.app/#errors). Each error includes a Hinglish message, an English explanation and a line and column number. |
+| See how the language reads code | Open **Developer mode**. **Tokens** shows the individual words and symbols. **AST** shows how they fit together in a syntax tree. |
+| Practise with a working program | Pick one of [six examples](https://bol-guru.netlify.app/#examples), select **Try it** and change one value at a time. |
+
+**Keyboard shortcuts** &nbsp; <kbd>Ctrl</kbd> + <kbd>Enter</kbd> runs the program. On macOS, use <kbd>⌘</kbd> + <kbd>Enter</kbd>. Press <kbd>Tab</kbd> to leave the editor.
 
 ## Syntax at a glance
 
-| Purpose | Rule |
-| --- | --- |
-| Program | Start with `class shuru` and end with `chhutti`. Use `//` for a comment. |
-| Statements | End simple statements with `;`. Use parentheses for conditions and braces for blocks. Leave off the semicolon after a block. |
-| Values | Use numbers, double-quoted strings, `sahi`, `galat` and `absent`. Decimals need digits on both sides of the point. |
-| Variables | Declare a name with `maan lo` and an initial value. Assign with `=`, `+=`, `-=`, `*=` or `/=`. Each block has its own scope. |
-| Input and output | `poochho` takes a quoted prompt and returns a number or text. `likho` joins comma-separated values without adding spaces. |
-| Maths | Use `+`, `-`, `*`, `/` and `%`. With a text operand, `+` joins text. |
-| Logic | Compare with `==`, `!=`, `<`, `<=`, `>` or `>=`. Combine boolean expressions with `aur`, `ya` and `ulta`. |
-| Branches | Use `agar`, optional `nahi toh agar` branches and an optional `warna`. |
-| Loops | `ratta jab tak` repeats while the condition is true. Use `agla sawaal` to skip to the next round or `chup` to leave the loop. |
+| Concept | Bol Guru | Meaning |
+| --- | --- | --- |
+| Program | `class shuru` … `chhutti` | Start and end the program. |
+| Variables | `maan lo` · `=` · `+=` · `-=` · `*=` · `/=` | Declare a name with a starting value, then update it. |
+| Input | `poochho` | Ask a question in double quotes. Numeric replies become numbers. |
+| Output | `likho` | Print comma-separated values on one line. Include spaces in the text where needed. |
+| Values | `42` · `0.5` · `"text"` · `sahi` · `galat` · `absent` | Numbers, text, true, false and null. |
+| Arithmetic | `+` · `-` · `*` · `/` · `%` | Calculate with numbers. The `+` operator joins text if either value is text. |
+| Comparisons | `==` · `!=` · `<` · `<=` · `>` · `>=` | Compare two values. Equality preserves types. |
+| Logic | `aur` · `ya` · `ulta` | AND, OR and NOT. |
+| Conditions | `agar` · `nahi toh agar` · `warna` | Choose which block to run. |
+| Loops | `ratta jab tak` · `agla sawaal` · `chup` | Repeat while a condition is true, skip a round or exit the loop. |
 
-See [SPEC.md](SPEC.md) for the full rules and limits.
+End simple statements with `;`. Put conditions in parentheses and blocks in braces. Use `//` for comments.
+
+[Read the full language specification](SPEC.md) for scope, operator precedence, error messages and execution limits.
 
 ## Run locally
 
-Use Node.js 22.12 or newer in the Node 22 series and npm. From the project folder, run
+Use Node.js 22.12 or later in the Node 22 series, with npm. From the folder containing [package.json](package.json), run
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the address Vite prints. Choose **Run** or press **Ctrl+Enter** (**Cmd+Enter** on macOS). Tab moves out of the editor. **Next step** pauses before the highlighted statement. **Developer mode** shows tokens and the syntax tree.
+Open the local URL printed by Vite.
+
+### Project structure
+
+| Location | Responsibility |
+| --- | --- |
+| [`src/lang/`](src/lang/) | TypeScript lexer, parser, syntax tree, evaluator and runtime errors |
+| [`src/worker/`](src/worker/) | Program execution, input, stepping and code inspection |
+| [`src/ui/`](src/ui/) | React interface, CodeMirror editor, examples and themes |
+| [`tests/`](tests/) | Vitest tests and browser checks |
+| [`public/`](public/) | Favicon and social preview image |
 
 ## Test and preview
 
@@ -50,9 +97,12 @@ npm run build
 npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 ```
 
-Vitest checks the language, worker and examples. The build type-checks TypeScript and writes the static site to `dist/`. The preview serves that build at [127.0.0.1:4173](http://127.0.0.1:4173/).
+The build checks TypeScript and writes the static site to `dist/`. Open the [production preview](http://127.0.0.1:4173/) to test the built site.
 
-For browser checks, leave the preview running. In another terminal with Chrome installed, set `PLAYGROUND_URL` to the preview address. In PowerShell, run
+<details>
+<summary><strong>Run the browser checks with Chrome and PowerShell</strong></summary>
+
+Keep the preview running. Open a second PowerShell terminal in the project folder with Chrome installed on your machine.
 
 ```powershell
 $env:PLAYGROUND_URL = 'http://127.0.0.1:4173/'
@@ -62,19 +112,33 @@ node tests/stage5.mjs
 node tests/reactions.mjs
 ```
 
+These checks cover keyboard navigation, responsive layouts, themes, program execution, stepping, developer mode and teacher reactions.
+
+</details>
+
+The [CI workflow](.github/workflows/ci.yml) installs dependencies, runs the tests and builds the site on every push and pull request.
+
 ## Deploy to Netlify
 
-1. Push the project to a Git repository and import it into Netlify. Use the folder containing `package.json` as the base directory.
-2. [netlify.toml](netlify.toml) sets the build command to `npm run build` and the publish directory to `dist`.
-3. The build uses the Netlify `URL` environment variable for absolute social preview URLs. To override the origin, set `VITE_SITE_URL` to your public HTTPS origin and rebuild.
-4. After deployment, open the public URL and run the sample. Check that `/social.png` and `/favicon.svg` load.
+Import your Git repository into Netlify and select the folder containing `package.json` as the base directory. [`netlify.toml`](netlify.toml) supplies the build settings.
 
-For a manual static deployment, set `VITE_SITE_URL` before building and upload the contents of `dist/`. Without a public origin, metadata uses root-relative paths for local previews.
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run build` |
+| Publish directory | `dist` |
 
-## Contributing and license
+The build uses Netlify’s `URL` for social previews. To use a custom origin, set `VITE_SITE_URL` to your public HTTPS origin before building. For a manual deployment, upload the contents of `dist/`.
 
-See the [contributing guide](CONTRIBUTING.md) to report bugs, suggest syntax or open a pull request. Bol Guru is available under the [MIT License](LICENSE).
+After deployment, run the sample program and check that `/social.png` and `/favicon.svg` load.
 
-## Credits
+## Contributing
 
-Created by **Nishant Yadav**, inspired by **Bhailang**.
+Found a bug, have a syntax idea or want to make your first pull request? Start with the [contributing guide](CONTRIBUTING.md).
+
+---
+
+<p align="center">
+  Created by <strong><a href="https://www.linkedin.com/in/nishant-sy/">Nishant Yadav</a></strong>
+  &nbsp;·&nbsp; Inspired by <a href="https://bhailang.js.org/">Bhailang</a>
+  &nbsp;·&nbsp; <a href="LICENSE">MIT License</a>
+</p>
