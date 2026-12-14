@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bol Guru — Hinglish programming playground for beginners</title>
+  <meta name="description" content="Learn programming in Hinglish. Write and run Bol Guru code, explore examples and step through your program in the browser.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bol Guru">
+  <meta property="og:title" content="Bol Guru — Hinglish programming playground">
+  <meta property="og:description" content="Learn programming in Hinglish with runnable examples and a step-by-step view of your code.">
+  <meta property="og:url" content="/">
+  <meta property="og:image" content="/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bol Guru and a Hinglish program that prints Namaste, Duniya!">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bol Guru — Hinglish programming playground">
+  <meta name="twitter:description" content="Write, run and step through programs in Hinglish, right in your browser.">
+  <meta name="twitter:image" content="/social.png">
+  <meta name="twitter:image:alt" content="Bol Guru and a Hinglish program that prints Namaste, Duniya!">
+  <script>
+    let theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    try {
+      const saved = localStorage.getItem("bol-guru-theme");
+      if (saved === "dark" || saved === "light") theme = saved;
+    } catch {}
+    document.documentElement.dataset.theme = theme;
+  </script>
+  <style>html{background:#F7F8FA}html[data-theme=dark]{background:#0F1115;color-scheme:dark}</style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/ui/main.tsx"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+.trace,.trace h3,.trace>div,.variables>div,.tabs {display:flex; align-items:center; gap:10px}
+.trace {justify-content:space-between; padding:12px 18px; border:1px solid var(--border);
+  background:var(--panel); border-radius:12px 12px 0 0; border-bottom:0}
+.trace h3 {font-size:15px; letter-spacing:-.015em; font-weight:600}
+.trace h3 svg {width:19px; color:var(--link)}
+.trace button {min-height:35px; font-size:13px; padding:0 12px}
+.trace button svg {width:15px}
+.trace .next,.trace .auto:enabled:hover {background:var(--soft); color:var(--link); border-color:transparent}
+.trace .auto {min-width:110px}
+.trace+.workspace {border-radius:0 0 12px 12px}
+.editor .current-line {background:var(--soft); box-shadow:inset 3px 0 var(--accent)}
+.status[data-state="Paused"]:before,.status[data-state="Waiting"]:before {background:#dd9019}
+.variables {padding:14px 20px; max-height:40%; overflow:auto; border-bottom:1px solid var(--border); flex-shrink:0}
+.variables>div {justify-content:space-between; font-size:13px}
+.variables b {font-weight:600}
+.variables span {color:var(--link); font:500 12px var(--mono)}
+.variables dl {display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0; font:13px/1.6 var(--mono)}
+.variables dl>div {display:flex; max-width:100%; border:1px solid var(--border); border-radius:7px;
+  overflow:hidden; overflow-wrap:anywhere}
+.variables dt,.variables dd {margin:0; padding:5px 10px; min-width:0}
+.variables dt {color:var(--link); background:var(--soft); font-weight:600}
+.variables p {font-size:13px}
+.developer {margin-top:15px}
+.drawer {width:100%; justify-content:flex-start; min-height:50px; padding:0 19px; border:none; gap:10px}
+.drawer svg:first-child,.tree b {color:var(--link)}
+.drawer svg:last-child {margin-left:auto}
+.drawer[aria-expanded=true] svg:last-child {transform:rotate(180deg)}
+.tabs {padding:0 18px; border-block:1px solid var(--border); background:var(--subtle)}
+.tabs button {border:0; border-radius:0; border-bottom:2px solid transparent; background:transparent;
+  color:var(--muted); font-size:13px; min-height:42px; padding:0 12px}
+.tabs button[aria-selected=true] {color:var(--link); border-color:var(--accent)}
+#inspection {max-height:340px; overflow:auto; outline-offset:-3px}
+#inspection>p,#inspection>.problem {margin:16px}
+#inspection table {width:100%; border-collapse:collapse; text-align:left; font:13px/1.55 var(--mono)}
+#inspection th,#inspection td {padding:8px 20px; border-bottom:1px solid var(--border)}
+#inspection th {position:sticky; top:0; background:var(--panel); color:var(--muted); font:560 13px "Inter Variable",sans-serif}
+#inspection td:first-child {color:var(--link); white-space:pre-wrap; overflow-wrap:anywhere}
+.tree {font:13px/2 var(--mono); padding:15px 20px; overflow-wrap:anywhere}
+.tree span,.tree small {color:var(--muted)}
+.tree summary {cursor:pointer}
+.tree b {font-weight:600}
+.tree details>*:not(summary) {margin-left:9px; padding-left:16px; border-left:1px solid var(--border)}
+@media(max-width:780px) {
+  .workspace.tracing .source {height:clamp(205px,32dvh,300px)}
+  .workspace.tracing .console {height:clamp(240px,32dvh,330px)}
+  .tracing .bar {min-height:40px}
+  .tracing .position {display:none}
+  .variables {padding:8px 14px}
+  .variables dl {margin-top:5px}
+  .tracing .output {padding:8px 14px}
+  .tracing form {margin:0 14px 12px}
+}
+@media(max-width:560px) {
+  .trace {align-items:stretch; flex-direction:column; padding:12px}
+  .trace button {flex:1; min-height:40px}
+  #inspection th,#inspection td {padding:8px 6px; font-size:11px}
+  .tree {padding:10px; font-size:12px}
+  .tree details>*:not(summary) {margin-left:4px; padding-left:7px}
+}
+@media(prefers-reduced-motion:reduce) {
+  html,.cm-scroller,#inspection,.output {scroll-behavior:auto}
+  .editor .cm-cursorLayer {animation:none!important}
+}
